@@ -4,6 +4,8 @@ In this Cisco Packet Tracer lab, a PC could reach hosts in two other VLANs but c
 
 ## Network design
 
+![Packet Tracer topology with R1 and R2, two multilayer switches, three access switches, eight PCs and one server](images/00-network-topology.png)
+
 Three access switches connect to both multilayer switches. MLS1 and MLS2 share an LACP trunk (Po5). Each has a switched virtual interface (SVI) in all three user VLANs and a routed uplink to its own router.
 
 | VLAN | Subnet | MLS1 SVI | MLS2 SVI |
