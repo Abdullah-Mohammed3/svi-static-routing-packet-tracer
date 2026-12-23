@@ -97,4 +97,27 @@ Traceroute showed two hops to R1 and three to R2. R1 appeared as `172.16.0.5` wh
 
 ![Traceroutes to R1 and R2 through the VLAN 10 gateway](images/12-traceroute-via-192-168-10-61.png)
 
-The traces verify the path through MLS1. The MLS2 routing table shows its default route, but these traces do not test forwarding through MLS2 or automatic gateway failover.
+The traces verify the path through MLS1. I checked the default route on MLS2, but I did not test forwarding through MLS2 or gateway failover.
+
+## Next Steps
+
+I tested R1 and R2 using their IPs on `172.16.0.4/30`. R1 still has no route to `172.16.0.8/30`, and R2 has no route to `172.16.0.0/30`. To reach all three routed links from both sides, I would add these routes and test again:
+
+| Router | Command |
+| --- | --- |
+| R1 | `ip route 172.16.0.8 255.255.255.252 172.16.0.6` |
+| R2 | `ip route 172.16.0.0 255.255.255.252 172.16.0.5` |
+
+These extra routes are not in the saved lab yet.
+
+## Device Configs
+
+- [MLS1](config/MLS1.txt)
+- [MLS2](config/MLS2.txt)
+- [R1](config/R1.txt)
+- [R2](config/R2.txt)
+
+## Tools
+
+- Cisco Packet Tracer
+- [Packet Tracer Lab File](SVI_Route.pkt)
